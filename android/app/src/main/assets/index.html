@@ -1,1 +1,48 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#174b35"><title>FoxMarket</title><link rel="stylesheet" href="styles.css"></head><body><header class="topbar"><a class="brand" href="#"><span class="brand-mark">F</span><span>FoxMarket</span></a><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Search apps and games"></label><button class="icon-button" id="themeToggle">◐</button></header><main><section class="hero"><div class="hero-copy"><p class="eyebrow">WELCOME TO FOXMARKET</p><h1>Discover your<br><em>next favorite</em> app.</h1><p>A friendly home for apps, games and useful software across your devices.</p><a class="hero-link" href="#catalogue">Explore catalogue <span>→</span></a></div><div class="hero-art"><div class="bag"><span>F</span></div><i class="spark s1">✦</i><i class="spark s2">✧</i><i class="spark s3">✦</i></div></section><nav class="platforms"><button class="platform active" data-platform="all">All</button><button class="platform" data-platform="android">Android</button><button class="platform" data-platform="ios">iOS</button><button class="platform" data-platform="windows">Windows</button><button class="platform" data-platform="macos">macOS</button></nav><section id="catalogue"><div class="section-heading"><div><p class="eyebrow">THE COLLECTION</p><h2>Explore apps</h2></div><span id="resultCount" class="muted"></span></div><div id="appGrid" class="app-grid"></div><p id="emptyState" class="empty" hidden>No apps match that search.</p></section><section class="note"><strong>Safe downloads matter.</strong><span>Check the publisher and source before installing. FoxMarket uses each platform's normal installation and security controls.</span></section></main><footer><span>© <span id="year"></span> FoxMarket</span><span>Made for the Fox ecosystem 🦊</span></footer><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#174b35"><title>FoxMarket</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="FoxMarket home"><span class="brand-mark">F</span><span>FoxMarket</span></a>
+    <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search apps and games" autocomplete="off"></label>
+    <button class="icon-button" id="themeToggle" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main>
+    <section class="hero" id="homeHero">
+      <div class="hero-copy"><p class="eyebrow">WELCOME TO FOXMARKET</p><h1>Your apps.<br><em>Your devices.</em></h1><p>Discover apps, games and useful software across your devices.</p><button class="hero-link" data-go="apps">Explore catalogue <span>→</span></button></div>
+      <div class="hero-art" aria-hidden="true"><div class="bag"><span>F</span></div><i class="spark s1">✦</i><i class="spark s2">✧</i><i class="spark s3">✦</i></div>
+    </section>
+    <section class="quick-strip" id="quickStrip"><span>✨ Your next favorite is waiting</span><span class="quick-count" id="quickCount">0 apps</span></section>
+    <nav class="platforms" aria-label="Filter by platform">
+      <button class="platform active" data-platform="all">All</button><button class="platform" data-platform="android">Android</button><button class="platform" data-platform="ios">iOS</button><button class="platform" data-platform="windows">Windows</button><button class="platform" data-platform="macos">macOS</button>
+    </nav>
+    <section id="catalogue">
+      <div class="section-heading"><div><p class="eyebrow" id="sectionEyebrow">THE COLLECTION</p><h2 id="sectionTitle">Explore apps</h2></div><span id="resultCount" class="muted"></span></div>
+      <div id="appGrid" class="app-grid" aria-live="polite"></div>
+      <p id="emptyState" class="empty" hidden>Nothing here yet. Try another search or save an app to your library.</p>
+    </section>
+    <section class="beam-teaser" id="beamTeaser">
+      <div class="beam-icon">📡</div><div><p class="eyebrow">COMING TO FOXMARKET</p><strong>FoxBeam Portable</strong><p>A portable file-sharing option is planned for after FoxBeam is released.</p></div><span class="coming-pill">Planned</span>
+    </section>
+    <section class="note"><strong>Safe downloads matter.</strong><span>Check the publisher and source before installing. FoxMarket uses each platform's normal installation and security controls.</span></section>
+  </main>
+  <footer><span>© <span id="year"></span> FoxMarket</span><span>Made for the Fox ecosystem 🦊</span></footer>
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span><span>Home</span></button>
+    <button class="nav-item" data-view="apps"><span class="nav-icon">▦</span><span>Apps</span></button>
+    <button class="nav-item" data-view="games"><span class="nav-icon">🎮</span><span>Games</span></button>
+    <button class="nav-item" data-view="library"><span class="nav-icon">♡</span><span>Library</span></button>
+  </nav>
+  <div class="setup-backdrop" id="setupScreen" role="dialog" aria-modal="true" aria-labelledby="setupTitle">
+    <div class="setup-card">
+      <div class="setup-brand"><span class="brand-mark">F</span><span>FoxMarket setup</span><span class="setup-step" id="setupStep">1 / 3</span></div>
+      <div class="setup-progress"><span id="setupProgress"></span></div>
+      <div id="setupContent"></div>
+      <div class="setup-actions"><button class="setup-skip" id="setupSkip">Skip</button><button class="setup-next" id="setupNext">Next <span>→</span></button></div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body></html>
