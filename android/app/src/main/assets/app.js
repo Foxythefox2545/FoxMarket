@@ -4,7 +4,8 @@ const apps=[
  {id:"videoland",name:"VideoLand",category:"Video & entertainment",kind:"apps",platforms:["android","ios","windows","macos"],icon:"▶️",description:"Discover and share video experiences.",source:"https://github.com/Foxythefox2545/VideoLand"},
  {id:"foxshare",name:"FoxShare",category:"File sharing",kind:"apps",platforms:["android","windows","macos"],icon:"📡",description:"A simple way to share files across devices.",source:"https://github.com/Foxythefox2545/FoxShare"},
  {id:"firefox",name:"Firefox",category:"Web browser",kind:"apps",platforms:["android","ios","windows","macos"],icon:"🦊",description:"A privacy-focused browser from Mozilla.",source:"https://www.mozilla.org/firefox/"},
- {id:"vlc",name:"VLC",category:"Media player",kind:"apps",platforms:["android","ios","windows","macos"],icon:"▶",description:"Play a wide range of media formats.",source:"https://www.videolan.org/vlc/"}
+ {id:"vlc",name:"VLC",category:"Media player",kind:"apps",platforms:["android","ios","windows","macos"],icon:"▶",description:"Play a wide range of media formats.",source:"https://www.videolan.org/vlc/"},
+ {id:"foxbeam-portable",name:"FoxBeam Portable",category:"File sharing · Browser",kind:"apps",platforms:["android","ios","windows","macos"],icon:"📡",description:"Share files between modern browsers without installing the full FoxBeam app.",source:"foxbeam-portable.html",portable:true}
 ];
 const $=s=>document.querySelector(s),grid=$("#appGrid"),search=$("#search"),count=$("#resultCount"),empty=$("#emptyState");
 let platform="all",view="home",favorites=JSON.parse(localStorage.getItem("foxmarket-library")||"[]"),setupStep=0,chosenPlatforms=["android"];
